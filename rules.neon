@@ -1,0 +1,16 @@
+parametersSchema:
+  psr16CacheKey: structure([
+    functions: listOf(string())
+  ])
+parameters:
+  psr16CacheKey:
+    functions: []
+services:
+  - class: Shish\PhpstanPsr16CacheKey\CacheKeyTypeNodeResolverExtension
+    tags: [phpstan.phpDoc.typeNodeResolverExtension]
+  - class: Shish\PhpstanPsr16CacheKey\CacheKeyFunctionReturnTypeExtension
+    arguments:
+      functions: %psr16CacheKey.functions%
+    tags: [phpstan.broker.dynamicFunctionReturnTypeExtension]
+  - class: Shish\PhpstanPsr16CacheKey\CacheKeyRule
+    tags: [phpstan.rules.rule]

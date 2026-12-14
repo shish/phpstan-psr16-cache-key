@@ -1,0 +1,41 @@
+{
+    "name": "shish/phpstan-psr16-cache-key",
+    "description": "PHPStan rules which check that PSR-16 cache keys are valid",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.4",
+        "psr/simple-cache": "^3.0"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.75",
+        "phpstan/phpstan": "^2.1",
+        "phpstan/phpstan-strict-rules": "^2.0",
+        "phpunit/phpunit": "^12.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "Shish\\PhpstanPsr16CacheKey\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Shish",
+            "email": "shish@shishnet.org"
+        }
+    ],
+    "scripts": {
+        "check": [
+            "@format",
+            "@analyse",
+            "@test"
+        ],
+        "stan": [
+            "@analyse"
+        ],
+        "format": "PHP_CS_FIXER_IGNORE_ENV=1 php-cs-fixer fix",
+        "analyse-ci": "phpstan analyse --error-format=github",
+        "analyse": "phpstan analyse --error-format=raw | sed -E 's/:([0-9]+):/:\\1 /'",
+        "test": "phpunit --no-coverage"
+    }
+}

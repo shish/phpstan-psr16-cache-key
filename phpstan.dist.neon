@@ -1,0 +1,16 @@
+parameters:
+  level: 8
+  paths:
+    - src
+    - tests
+  strictRules:
+    booleansInConditions: false
+    disallowedEmpty: false
+    disallowedShortTernary: false
+    noVariableVariables: false
+  psr16CacheKey:
+    functions:
+      - my_cache_key
+includes:
+  - vendor/phpstan/phpstan-strict-rules/rules.neon
+  - ./rules.neon
