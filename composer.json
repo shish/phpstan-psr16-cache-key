@@ -8,7 +8,7 @@
         "psr/simple-cache": "^3.0"
     },
     "require-dev": {
-        "friendsofphp/php-cs-fixer": "^3.75",
+        "friendsofphp/php-cs-fixer": "^3.89",
         "phpstan/phpstan": "^2.1",
         "phpstan/phpstan-strict-rules": "^2.0",
         "phpunit/phpunit": "^12.1"
@@ -33,7 +33,7 @@
         "stan": [
             "@analyse"
         ],
-        "format": "PHP_CS_FIXER_IGNORE_ENV=1 php-cs-fixer fix",
+        "format": "php-cs-fixer fix",
         "analyse-ci": "phpstan analyse --error-format=github",
         "analyse": "phpstan analyse --error-format=raw | sed -E 's/:([0-9]+):/:\\1 /'",
         "test": "phpunit --no-coverage"
